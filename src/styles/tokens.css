@@ -1,0 +1,81 @@
+/* ==========================================================================
+   DESIGN TOKENS — Swiss Industrial / Editorial Monolith
+   Palette: Warm Obsidian, Brushed Carbon, Alabaster Ink, Signal Vermilion
+   ========================================================================== */
+
+:root {
+  /* Architectural surfaces */
+  --bg-canvas: #09090b;
+  --bg-surface: #101014;
+  --bg-elevated: #16161c;
+  --bg-panel: #1c1c24;
+  --bg-hover: #22222c;
+
+  /* Structural hairlines */
+  --line-faint: rgba(244, 243, 239, 0.05);
+  --line-subtle: rgba(244, 243, 239, 0.1);
+  --line-strong: rgba(244, 243, 239, 0.2);
+  --line-accent: rgba(255, 77, 28, 0.45);
+
+  /* Editorial ink hierarchy (all WCAG AA compliant on dark surfaces) */
+  --ink-primary: #f4f3ef;
+  --ink-secondary: #b4b4be;
+  --ink-muted: #8a8a96;
+  --ink-inverse: #09090b;
+
+  /* Signature Industrial Accent — Signal Vermilion */
+  --accent: #ff4d1c;
+  --accent-hover: #ff663b;
+  --accent-text: #ff7a55;
+  --accent-soft: rgba(255, 77, 28, 0.12);
+  --accent-border: rgba(255, 77, 28, 0.35);
+
+  /* Live Telemetry Phosphor (strictly for status indicators) */
+  --status-live: #a3e635;
+  --status-live-soft: rgba(163, 230, 53, 0.14);
+
+  /* Legacy variable aliases for seamless safety */
+  --text-primary: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+
+  /* Fluid Typographic Scale */
+  --text-2xs: 0.6875rem; /* 11px */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.3125rem; /* 21px */
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+  --text-3xl: clamp(2rem, 1.45rem + 2.4vw, 3.125rem);
+  --text-hero: clamp(2.35rem, 1.55rem + 3.8vw, 4.65rem);
+
+  /* Complete Spacing Scale (including --space-4xl) */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.375rem;
+  --space-sm: 0.625rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.25rem;
+  --space-3xl: 4.75rem;
+  --space-4xl: clamp(4.5rem, 7vw, 7rem);
+
+  /* Layout Metrics */
+  --container-max: 1280px;
+  --container-narrow: 920px;
+  --gutter: clamp(1.125rem, 4vw, 3rem);
+  --header-height: 4.25rem;
+
+  /* Precision Machined Radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}
