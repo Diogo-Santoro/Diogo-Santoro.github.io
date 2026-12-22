@@ -21,6 +21,9 @@ export async function generateMetadata({
   return {
     title: project.release ? `${project.title} (${project.release.version})` : project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
   };
 }
 
