@@ -61,197 +61,10 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "vader-sender",
-    title: "VADER-Sender",
-    year: "2026",
-    isLatestRelease: true,
-    featured: true,
-    description:
-      "Self-hosted form ingestion & lead dispatch microservice replacing SaaS tools like Formspree on zero-cost Oracle Cloud IaC.",
-    longDescription:
-      "A production-grade form submission microservice built to replace third-party SaaS dependencies like Formspree and Formbricks. VADER-Sender ingests form payloads from client landing pages, enforces Redis-backed rate limiting and idempotency keys, persists structured leads in PostgreSQL via Prisma ORM, and dispatches transactional notifications through Brevo. Provisioned via Terraform on Oracle Cloud Always Free Tier with full Grafana Cloud + Alloy Prometheus telemetry.",
-    category: "Backend",
-    techStack: [
-      "Node.js",
-      "TypeScript",
-      "Express",
-      "PostgreSQL",
-      "Prisma",
-      "Redis",
-      "Terraform",
-      "Vitest",
-      "Grafana",
-    ],
-    githubUrl: "https://github.com/Diogo-Santoro/VADER-Sender",
-    highlights: [
-      "98%+ automated test coverage across unit and HTTP integration suites with Vitest and Supertest",
-      "Redis-backed sliding-window rate limiting and cryptographic idempotency protection",
-      "End-to-end observability pipeline streaming metrics via prom-client and Grafana Alloy",
-      "Declarative Infrastructure as Code with Terraform targeting Oracle Cloud Always Free Tier",
-    ],
-    release: {
-      version: "v2.1.0",
-      releasedAt: "2026.11",
-      codename: "Sovereign Dispatch",
-      status: "Production",
-      headline:
-        "Zero-cost, self-hosted form ingestion engine with Redis idempotency, PostgreSQL lead durability, and Grafana telemetry.",
-      metrics: [
-        { label: "Test Coverage", value: "98.4%" },
-        { label: "Idempotency Check", value: "<12ms" },
-        { label: "Infra Burn", value: "$0/mo" },
-        { label: "Telemetry", value: "Alloy + Prom" },
-      ],
-      architecture: [
-        {
-          id: "edge-intake",
-          stage: "01",
-          label: "Edge HTTP Intake",
-          role: "Origin Validation & Helmet Hardening",
-          tech: "Express · TypeScript · Helmet",
-          detail:
-            "Validates strict per-tenant CORS allowlists, strips malformed payloads via schema guards, and attaches correlation request IDs.",
-        },
-        {
-          id: "redis-guard",
-          stage: "02",
-          label: "Redis Guard",
-          role: "Rate Limit & Idempotency Lock",
-          tech: "Redis · Atomic Lua / TTL",
-          detail:
-            "Blocks burst abuse and deduplicates retried client submissions using deterministic payload hashes before touching relational storage.",
-        },
-        {
-          id: "postgres-ledger",
-          stage: "03",
-          label: "Lead Ledger",
-          role: "ACID Persistence & Audit Trail",
-          tech: "PostgreSQL · Prisma ORM",
-          detail:
-            "Persists every lead prior to outbound email dispatch so zero submissions are lost even if downstream SMTP providers degrade.",
-        },
-        {
-          id: "dispatch-telemetry",
-          stage: "04",
-          label: "Dispatch & Telemetry",
-          role: "Transactional Mail + Metrics Export",
-          tech: "Brevo API · Grafana Alloy",
-          detail:
-            "Delivers formatted notifications via Brevo REST API while exporting latency histograms and delivery counters to Grafana Cloud.",
-        },
-      ],
-      codePreview: {
-        filename: "src/pipeline/ingestLead.ts",
-        language: "typescript",
-        snippet: `export async function ingestLead(req: VerifiedLeadRequest) {
-  const lockKey = \`idem:\${req.tenantId}:\${req.idempotencyKey}\`;
-  const acquired = await redis.set(lockKey, "1", "EX", 3600, "NX");
-  if (!acquired) return { status: "DEDUPLICATED" as const };
-
-  const lead = await prisma.leadSubmission.create({
-    data: { tenantId: req.tenantId, payload: req.body, ipHash: req.ipHash },
-  });
-
-  await brevoGateway.dispatch({ leadId: lead.id, to: req.destination });
-  leadCounter.inc({ tenant: req.tenantId, outcome: "dispatched" });
-  return { status: "DISPATCHED" as const, id: lead.id };
-}`,
-      },
-    },
-  },
-  {
-    slug: "nucleus",
-    title: "Nucleus",
-    year: "2026",
-    featured: true,
-    description:
-      "Stateless Spring Boot AI & RAG Gateway centralizing LLM orchestration, PDF ingestion, and semantic caching.",
-    longDescription:
-      "Nucleus is the core AI Gateway for the Organella microservice ecosystem. Architected as a stateless Java Spring Boot backend, it centralizes access to Google Gemini models and local Retrieval-Augmented Generation (RAG) pipelines for independent downstream services. By decoupling prompt templates, PDF document parsing, tool execution, and semantic caching behind an API-key-authenticated REST contract, downstream microservices stay completely free of vendor AI SDKs.",
-    category: "Backend",
-    techStack: ["Java", "Spring Boot", "Google Gemini", "RAG", "REST API"],
-    githubUrl: "https://github.com/Diogo-Santoro/Nucleus",
-    highlights: [
-      "Centralized AI gateway fully decoupled from domain business logic",
-      "Semantic vector caching cutting redundant LLM token invocations",
-      "Built-in PDF parsing and chunked RAG context assembly",
-      "Strict API-key authentication and versioned REST contract",
-    ],
-    release: {
-      version: "v1.4.0",
-      releasedAt: "2026.09",
-      codename: "Organella Core",
-      status: "Core Service",
-      headline:
-        "Vendor-agnostic Java Spring Boot AI gateway powering RAG retrieval, PDF ingestion, and semantic response caching.",
-      metrics: [
-        { label: "Architecture", value: "Stateless" },
-        { label: "Cache Layer", value: "Semantic" },
-        { label: "Runtime", value: "Java / Spring" },
-        { label: "Downstream SDKs", value: "Zero" },
-      ],
-      architecture: [
-        {
-          id: "api-auth",
-          stage: "01",
-          label: "Auth Filter",
-          role: "Service-to-Service API Key Guard",
-          tech: "Spring Security · FilterChain",
-          detail:
-            "Authenticates internal Organella microservices with scoped API keys and enforces per-service quota boundaries.",
-        },
-        {
-          id: "semantic-cache",
-          stage: "02",
-          label: "Semantic Cache",
-          role: "Embedding Similarity Lookup",
-          tech: "Vector Similarity · In-Memory/Store",
-          detail:
-            "Intercepts semantically equivalent prompts before external model execution, slashing latency and token consumption.",
-        },
-        {
-          id: "rag-assembler",
-          stage: "03",
-          label: "RAG & PDF Engine",
-          role: "Document Extraction & Prompt Assembly",
-          tech: "Java PDF Parser · Chunking",
-          detail:
-            "Extracts structured text from PDFs, retrieves top-k context chunks, and compiles deterministic system prompts.",
-        },
-        {
-          id: "gemini-adapter",
-          stage: "04",
-          label: "LLM Provider Adapter",
-          role: "Model Execution & Schema Output",
-          tech: "Google Gemini · Structured JSON",
-          detail:
-            "Executes model calls with retry resilience and normalizes responses into strict typed DTOs for downstream consumers.",
-        },
-      ],
-      codePreview: {
-        filename: "GatewayOrchestrator.java",
-        language: "java",
-        snippet: `@PostMapping("/v1/inference")
-public ResponseEntity<InferenceResponse> execute(
-    @RequestHeader("X-Organella-Key") String serviceKey,
-    @Valid @RequestBody InferenceRequest request
-) {
-    return semanticCache.lookup(request.fingerprint())
-        .map(ResponseEntity::ok)
-        .orElseGet(() -> {
-            var context = ragService.retrieveContext(request.query());
-            var result = geminiClient.generate(request.withContext(context));
-            semanticCache.store(request.fingerprint(), result);
-            return ResponseEntity.ok(result);
-        });
-}`,
-      },
-    },
-  },
-  {
     slug: "homelab",
     title: "Project Sovereign",
     year: "2026",
+    isLatestRelease: true,
     featured: true,
     description:
       "Zero-trust self-hosting infrastructure orchestrated via GitOps, Terraform, and encrypted WireGuard/Tailscale tunnels.",
@@ -431,15 +244,15 @@ public ResponseEntity<InferenceResponse> execute(
     year: "2026",
     featured: true,
     description:
-      "Multi-page institutional platform for a public-policy consulting firm, integrated directly with VADER-Sender.",
+      "Multi-page institutional platform for a public-policy consulting firm, with live lead capture.",
     longDescription:
-      "Multi-page institutional website for SICD Santoro — Instituto & Consultoria, a firm specializing in public policy, strategic projects, and social impact. Features a bespoke design system, live lead capture wired into the self-hosted VADER-Sender backend microservice, structured SEO metadata, and automated Playwright + Lighthouse CI verification.",
+      "Multi-page institutional website for SICD Santoro — Instituto & Consultoria, a firm specializing in public policy, strategic projects, and social impact. Features a bespoke design system, live lead capture, structured SEO metadata, and automated Playwright + Lighthouse CI verification.",
     category: "Frontend",
     techStack: ["React", "Vite", "TypeScript", "Lighthouse CI", "Playwright"],
     githubUrl: "https://github.com/Diogo-Santoro/SICD",
     highlights: [
       "Bespoke institutional design system with consistent tokens and utilities",
-      "Production contact pipeline integrated directly with VADER-Sender backend",
+      "Production contact pipeline for live lead capture",
       "End-to-end regression suite powered by Playwright",
       "SEO-hardened multi-page routing and structured metadata",
     ],
@@ -450,17 +263,16 @@ public ResponseEntity<InferenceResponse> execute(
     year: "2026",
     featured: false,
     description:
-      "Autonomous microservice integrating n8n workflows with Nucleus Gateway to classify emails and draft contextual replies.",
+      "Autonomous AI microservice integrating n8n workflows to classify emails and draft contextual replies.",
     longDescription:
-      "EmailTriage is an autonomous Organella microservice that pairs with n8n workflow automation to classify inbound emails, score urgency/severity, and draft contextual responses. All LLM reasoning, RAG lookups, and semantic caching are delegated over HTTP to the Nucleus Gateway — keeping EmailTriage lightweight and completely independent of AI vendor SDKs.",
+      "EmailTriage is an autonomous Organella microservice that pairs with n8n workflow automation to classify inbound emails, score urgency/severity, and draft contextual responses.",
     category: "Backend",
-    techStack: ["TypeScript", "n8n", "REST API", "Nucleus Integration"],
+    techStack: ["TypeScript", "n8n", "REST API"],
     githubUrl: "https://github.com/Diogo-Santoro/EmailTriage",
     highlights: [
       "Autonomous domain microservice within the Organella architecture",
       "Event-driven n8n workflow integration for inbound mail pipelines",
       "Automated severity triage and contextual reply drafting",
-      "Zero vendor AI SDK coupling via Nucleus HTTP delegation",
     ],
   },
   {

@@ -31,22 +31,24 @@ test.describe("Home Page", () => {
     // Flagship Software Release Launchpad interactions
     const releaseSection = page.locator("#latest-release");
     await expect(releaseSection).toBeVisible();
-    await expect(releaseSection).toContainText("VADER-Sender");
+    await expect(releaseSection).toContainText("Project Sovereign");
 
     // Switch architecture stage
     await releaseSection.getByRole("tab", { name: /STAGE 02/i }).click();
-    await expect(releaseSection).toContainText(/Rate Limit & Idempotency Lock/i);
+    await expect(releaseSection).toContainText(/TLS Termination & Public Shield/i);
 
     // Switch inspector tabs
     await releaseSection.getByRole("tab", { name: /Runtime & Code/i }).click();
-    await expect(releaseSection).toContainText("ingestLead");
+    await expect(releaseSection).toContainText("oci_core_security_list");
 
     await releaseSection.getByRole("tab", { name: /Release Notes/i }).click();
-    await expect(releaseSection).toContainText(/98%\+ automated test coverage/i);
+    await expect(releaseSection).toContainText(
+      /GitOps reconciliation where live cluster state strictly mirrors main branch/i
+    );
 
     // Switch to another flagship software release
-    await releaseSection.getByRole("button", { name: /Nucleus/i }).click();
-    await expect(releaseSection).toContainText(/Organella Core/i);
+    await releaseSection.getByRole("button", { name: /Santoro Serviços/i }).click();
+    await expect(releaseSection).toContainText(/Clinical Edge/i);
 
     // Featured Work ledger
     const featuredSection = page.locator("section").filter({ hasText: "Featured Work" });
