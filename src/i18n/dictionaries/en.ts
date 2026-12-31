@@ -195,7 +195,7 @@ export const en: Dictionary = {
     headingStart: "Things I've ",
     headingAccent: "built",
     headingEnd: ".",
-    lead: "Production microservices, AI gateways, GitOps self-hosting meshes, and client web platforms — indexed with architecture blueprints and source repositories.",
+    lead: "Production microservices, GitOps self-hosting meshes, and client web platforms — indexed with architecture blueprints and source repositories.",
     latestReleaseBanner: "LATEST SOFTWARE RELEASE",
     inspectRelease: "Inspect Release",
     filterGroupAria: "Filter projects by category",
@@ -244,7 +244,7 @@ export const en: Dictionary = {
     headingEnd: ".",
     bio1: "I'm Diogo — a Brazilian software engineer based in Vigo, Spain. I began my career in 2022 at ISBET maintaining mission-critical .NET, Visual Basic, and SQL Server production systems, learning early how real operational software behaves under pressure.",
     bio2: "From there, I joined John Deere, working across Java Spring Boot services, React/TypeScript interfaces, and automated DevOps delivery. I configured GitHub Actions CI/CD pipelines across team repositories, introduced Playwright end-to-end suites, and modernized legacy codebases to eliminate security vulnerabilities.",
-    bio3: "Outside corporate engineering, I architect independent software releases — from self-hosted form engines (VADER-Sender) and stateless AI/RAG gateways (Nucleus) to a WireGuard/Terraform GitOps homelab (Project Sovereign). I'm pursuing a Computer Science degree remotely and thrive on teams that value disciplined engineering, clear ownership, and measurable quality.",
+    bio3: "Outside corporate engineering, I architect independent software releases — including a WireGuard/Terraform GitOps homelab (Project Sovereign) and client web platforms. I'm pursuing a Computer Science degree remotely and thrive on teams that value disciplined engineering, clear ownership, and measurable quality.",
     factsAria: "Profile quick facts",
     facts: {
       locationLabel: "Location",

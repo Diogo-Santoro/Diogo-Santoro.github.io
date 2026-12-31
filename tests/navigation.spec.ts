@@ -31,8 +31,8 @@ test.describe("Navigation & Command Palette", () => {
     await expect(dialog).toBeVisible();
 
     const input = dialog.getByLabel(/Search commands and projects/i);
-    await input.fill("Nucleus");
-    await expect(dialog).toContainText("Nucleus");
+    await input.fill("Project Sovereign");
+    await expect(dialog).toContainText("Project Sovereign");
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();

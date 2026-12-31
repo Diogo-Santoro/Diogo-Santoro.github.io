@@ -195,7 +195,7 @@ export const pt: Dictionary = {
     headingStart: "Sistemas que ",
     headingAccent: "construí",
     headingEnd: ".",
-    lead: "Microsserviços em produção, gateways de IA, infraestrutura GitOps self-hosted e plataformas web — catalogados com diagramas de arquitetura e repositórios.",
+    lead: "Microsserviços em produção, infraestrutura GitOps self-hosted e plataformas web — catalogados com diagramas de arquitetura e repositórios.",
     latestReleaseBanner: "ÚLTIMO LANÇAMENTO DE SOFTWARE",
     inspectRelease: "Inspecionar Versão",
     filterGroupAria: "Filtrar projetos por categoria",
@@ -244,7 +244,7 @@ export const pt: Dictionary = {
     headingEnd: ".",
     bio1: "Sou o Diogo — engenheiro de software brasileiro residente em Vigo, Espanha. Iniciei minha trajetória em 2022 no ISBET mantendo sistemas críticos em .NET, Visual Basic e SQL Server, onde aprendi na prática como o software de produção se comporta sob pressão.",
     bio2: "Em seguida, atuei na John Deere trabalhando com serviços Java Spring Boot, interfaces React/TypeScript e automação DevOps. Configurei pipelines CI/CD no GitHub Actions, implementei testes ponta a ponta com Playwright e modernizei sistemas legados para eliminar vulnerabilidades.",
-    bio3: "Fora do ambiente corporativo, projeto lançamentos independentes — desde motores de formulários self-hosted (VADER-Sender) e gateways de IA/RAG stateless (Nucleus) até meu homelab GitOps com WireGuard e Terraform (Project Sovereign). Curso Ciência da Computação à distância e busco times que valorizem engenharia disciplinada e qualidade mensurável.",
+    bio3: "Fora do ambiente corporativo, projeto lançamentos independentes — incluindo meu homelab GitOps com WireGuard e Terraform (Project Sovereign) e plataformas web para clientes. Curso Ciência da Computação à distância e busco times que valorizem engenharia disciplinada e qualidade mensurável.",
     factsAria: "Resumo rápido",
     facts: {
       locationLabel: "Localização",
