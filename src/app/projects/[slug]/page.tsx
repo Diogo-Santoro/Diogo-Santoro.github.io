@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects, getProjectBySlug } from "@/data/projects";
 import ProjectDossierContent from "@/components/organisms/ProjectDossierContent";
+import { socialMetadata } from "@/lib/social-metadata";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -18,12 +19,19 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project Not Found" };
 
+  const title = project.release ? `${project.title} (${project.release.version})` : project.title;
+
   return {
-    title: project.release ? `${project.title} (${project.release.version})` : project.title,
+    title,
     description: project.description,
     alternates: {
       canonical: `/projects/${project.slug}`,
     },
+    ...socialMetadata({
+      title: `${title} | Diogo Santoro`,
+      description: project.description,
+      path: `/projects/${project.slug}`,
+    }),
   };
 }
 
